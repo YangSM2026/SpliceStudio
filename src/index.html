@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; connect-src 'none'; worker-src blob:; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SpliceStudio · Human splice junctions</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="top"><div class="wrap topinner">
+<div class="word"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#5949c3"/><path d="M6 22h28M10 21q10-22 20 0M10 23q10 12 20 0" fill="none" stroke="#fff" stroke-width="1.7"/><g fill="white"><rect x="7" y="17" width="6" height="10" rx="1.5"/><rect x="27" y="17" width="6" height="10" rx="1.5"/></g><rect x="17" y="17" width="6" height="10" rx="1.5" fill="#ffad72"/></svg><span>SpliceStudio</span></div>
+<nav aria-label="Workspace"><button data-page="screen" class="current">Workspace</button><button data-page="summary">Run summary</button><button data-page="methods">Methods</button></nav>
+<div class="right"><span class="safe" title="Analysis stays in this browser"><i data-icon="lock"></i> Local only</span><button class="primary" id="open"><i data-icon="plus"></i>New analysis</button></div>
+</div></header>
+<main class="wrap">
+<div class="heading"><div>
+<h1 id="heading">Splice junctions</h1>
+<div id="sourceMeta">Loading the ClinVar example…</div>
+</div>
+<div class="actions">
+<div class="toggle" id="demos" aria-label="Public examples"><button id="vcfdemo">ClinVar VCF</button><button id="fademo">RefSeq FASTA</button></div>
+<div class="exportWrap"><button id="download" class="outline" aria-haspopup="true" aria-expanded="false"><i data-icon="download"></i>Export<i data-icon="down"></i></button>
+<div id="exports" class="menu" hidden><button id="ppt">Selected junction <small>Editable PPTX</small></button><button id="tsv">All results <small>TSV</small></button><button id="json">Results and run log <small>JSON</small></button><button id="original">Example input <small>NCBI</small></button></div>
+</div></div></div>
+<div id="warning" hidden></div>
+<section id="screen" class="layout">
+<aside class="panel rail">
+<div class="railhead"><div class="flex"><h2 id="listTitle">Results</h2><span id="total"></span><button class="plain push" id="sort" title="Change order"><i data-icon="sort"></i><span id="sortLabel">Priority</span></button></div>
+<div class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="Gene, coordinate or transcript" aria-label="Search results" autocomplete="off"></div>
+<div class="filter"><select id="filter" aria-label="Filter results"><option value="all">All results</option></select><select id="side" aria-label="Filter splice site"><option value="all">All sites</option><option>Donor</option><option>Acceptor</option></select></div>
+</div>
+<div class="listHead"><span>Gene / locus</span><span>Junction</span><span>Δ bits</span></div>
+<div id="list" aria-label="Junction results"></div>
+<div class="pager"><span id="paging"></span><button id="prevList" class="square" aria-label="Previous page"><i data-icon="left"></i></button><button id="nextList" class="square" aria-label="Next page"><i data-icon="next"></i></button></div>
+</aside>
+<div id="detail" aria-live="polite"><div class="panel empty">Reading GRCh38 reference windows…</div></div>
+</section>
+<section id="summary" class="page panel" hidden></section>
+<section id="methods" class="page panel" hidden>
+<h2>What the screen can tell you</h2>
+<p>SpliceStudio measures how a DNA change alters the sequence at an annotated human splice junction. A weaker motif is a reason to investigate splicing. It cannot establish an RNA product, a diagnosis or pathogenicity. A small shift cannot rule out an effect.</p>
+<div class="methodgrid">
+<article><h3>1. Locate the junction</h3><p>GRCh38.p14 primary chromosomes 1–22, X and Y. The embedded NCBI MANE Select v1.4 reference covers 18,186 multi-exon transcripts and 182,989 introns. Other isoforms and alternate contigs are outside this screen.</p>
+<p>VCF alleles are matched to 25 bases on each side of a junction. FASTA needs forward genomic intervals with exact coordinates. Negative-strand motifs are reverse complemented. The first base after the cut is +1 and the last base before it is −1.</p></article>
+<article><h3>2. Score the motif</h3><p>Donors use −3 to +6 and acceptors use −20 to +3 in transcript orientation. A position matrix is estimated from distinct annotated sites on all other chromosomes. No ClinVar labels or assay results train the matrix.</p>
+<p>For each position, add log₂[4 × (base count + 0.5) / (site count + 2)]. The displayed change is query minus reference in bits. These values measure sequence similarity and have no probability interpretation.</p></article>
+<article><h3>3. Interpret the labels</h3><p>Core change means the donor +1/+2 or acceptor −2/−1 pair changed, including noncanonical sites. The remaining labels use a descriptive ±2-bit cutoff. A decrease of 2 bits or more is weaker, an increase of 2 or more is stronger. Smaller changes are labeled small shift. Reference means an exact FASTA motif match.</p>
+<p>Indels, multibase VCF alleles, mismatched references, ambiguous motifs and incomplete windows receive no local score. Separate VCF rows are assessed independently. FASTA changes in one motif are evaluated together.</p></article>
+<article><h3>4. Check independent evidence</h3><p>SpliceAI values come only from a compatible SpliceAI INFO field, matched by allele and gene. The app does not run that model. Imported-only rows have no local REF verification. Deep intronic changes, cryptic splice sites, branch points and tissue effects need other analysis.</p>
+<p>Optional STAR SJ.out.tab counts use exact intron coordinates, matching strand and unique reads. Missing rows stay unknown. Counts are sample-level observations. They cannot attribute an RNA product to an allele.</p></article>
+</div>
+<h2>Independent assay check</h2><div id="assay"></div>
+<h2>Sources and further reading</h2>
+<ul class="sources">
+<li><a href="https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/release_1.4/">NCBI MANE Select v1.4</a> and <a href="https://hgdownload.soe.ucsc.edu/goldenPath/hg38/chromosomes/">UCSC hg38 primary chromosome sequences</a>.</li>
+<li><a href="https://www.ncbi.nlm.nih.gov/clinvar/docs/downloads/">NCBI ClinVar GRCh38 VCF</a> from 28 December 2026. The examples contain 14 public alleles selected to illustrate different site types. They do not represent one person.</li>
+<li>NCBI genomic RefSeq intervals for <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_000017.11?from=63917101&amp;to=63918900">GH1</a>, <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_000011.10?from=67483001&amp;to=67491200">AIP</a> and <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_000011.10?from=64803501&amp;to=64810600">MEN1</a>.</li>
+<li><a href="https://github.com/KosuriLab/MFASS">Chong et al. MFASS experimental data</a> · <a href="https://doi.org/10.1016/j.cell.2018.12.015">Jaganathan et al. SpliceAI</a> · <a href="https://clinicalgenome.org/docs/application-of-the-acmg-amp-framework-to-capture-evidence-relevant-to-predicted-and-observed-impact-on-splicing-recommendations/">ClinGen SVI splicing recommendations</a>.</li>
+</ul>
+</section>
+<footer>SpliceStudio 1.0.0 <span>Human GRCh38 · MANE Select v1.4</span><span>Research use only</span></footer>
+</main>
+<dialog id="newDialog" aria-labelledby="dialogHeading">
+<div class="modalhead"><h2 id="dialogHeading">New analysis</h2><button id="close" aria-label="Close" class="square"><i data-icon="x"></i></button></div>
+<p class="sub">Human GRCh38 only. Files stay on this device. The next completed run replaces the current results.</p>
+<div class="toggle wide"><button id="usevcf" class="active">VCF variants</button><button id="usefa">Genomic FASTA</button></div>
+<div class="drop" id="drop"><i data-icon="upload"></i><strong id="fileText">Drop a file or choose one</strong><span id="acceptText"></span><input id="file" type="file" aria-label="Sequencing input"></div>
+<p class="sub" id="format"></p>
+<details id="paste"><summary>Paste text instead</summary><textarea id="text" rows="5" spellcheck="false" autocomplete="off" aria-label="VCF or FASTA text"></textarea></details>
+<div id="vcfOpts"><label class="flex"><input type="checkbox" id="pass" checked> Include only PASS or unfiltered (.) records</label><label>Sample number <input id="sample" type="number" min="0" value="0" step="1"> <span class="sub">0 for all ALT alleles, 1 for first sample</span></label></div>
+<details><summary>Add RNA junction counts <span class="sub">Optional</span></summary><p class="sub">Provide STAR SJ.out.tab for one GRCh38 sample, with known strand.</p><input type="file" id="rna" aria-label="STAR junction file"></details>
+<div class="modalfoot"><button id="fill" class="outline">Use NCBI example</button><button id="submit" class="primary">Run analysis<i data-icon="next"></i></button></div>
+</dialog>
+<dialog id="busy"><div class="flex"><span class="spinner"></span><h2>Screening junctions</h2></div><p id="progress">Reading local reference…</p><button class="outline" id="cancel">Cancel</button></dialog>
+<div id="toast" role="alert" hidden></div>
+<script type="application/json" id="db">/*REF*/</script>
+<script type="application/json" id="examples">/*DATA*/</script>
+<script type="application/json" id="template">/*PPT*/</script>
+<script type="text/plain" id="worker">/*ENGINE*/</script>
+<script>/*EXPORTS*/
+/*APP*/</script>
+</body></html>

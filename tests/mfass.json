@@ -1,0 +1,52 @@
+{
+  "source": "https://raw.githubusercontent.com/KosuriLab/MFASS/master/processed_data/snv/snv_data_clean.txt",
+  "sha256": "a637ca0e307e66ff48811ec7efa22b9ce453bc7883b04f0cacb867f7283132d8",
+  "label": "strong_lof",
+  "score": "negative delta bits",
+  "bootstrap_reps": 1000,
+  "audit": {
+    "published_labeled": 27733,
+    "published_positive": 1050,
+    "eligible_exon": 27497,
+    "outside_or_ambiguous": 22496,
+    "no_exact_internal_exon": 236
+  },
+  "all_matched_motifs": {
+    "n": 5001,
+    "positive": 558,
+    "exons": 1771,
+    "true_positive": 367,
+    "false_positive": 469,
+    "true_negative": 3974,
+    "false_negative": 191,
+    "auroc": 0.86783,
+    "auroc_95ci": [
+      0.8499,
+      0.88437
+    ],
+    "average_precision": 0.58284,
+    "average_precision_95ci": [
+      0.53189,
+      0.63292
+    ]
+  },
+  "noncore_only": {
+    "n": 4788,
+    "positive": 380,
+    "exons": 1747,
+    "true_positive": 189,
+    "false_positive": 434,
+    "true_negative": 3974,
+    "false_negative": 191,
+    "auroc": 0.81366,
+    "auroc_95ci": [
+      0.79117,
+      0.83378
+    ],
+    "average_precision": 0.31997,
+    "average_precision_95ci": [
+      0.27204,
+      0.37345
+    ]
+  }
+}

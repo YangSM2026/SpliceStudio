@@ -1,0 +1,58 @@
+{
+  "assembly": "GRCh38.p14",
+  "sources": {
+    "clinvar.vcf.gz": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/vcf_GRCh38/clinvar.vcf.gz",
+      "sha256": "07b38748dea10d07dbd2a49b39fc6cd405af0b3f6f8184172ac2f0c59606c667"
+    },
+    "GH1.fa": {
+      "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?id=NC_000017.11&db=nuccore&report=fasta&from=63750001&to=64050000&retmode=text",
+      "sha256": "319e87a66f0cc83a3c4badb939680fff8b54f5184bf53991894386f1b95763c0"
+    },
+    "AIP.fa": {
+      "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?id=NC_000011.10&db=nuccore&report=fasta&from=67350001&to=67650000&retmode=text",
+      "sha256": "ea47487c2aef3b0d26b4037bf18613f2cdd68d33cbe7e6d63ace20f5e1a4fb53"
+    },
+    "MEN1.fa": {
+      "url": "https://www.ncbi.nlm.nih.gov/sviewer/viewer.fcgi?id=NC_000011.10&db=nuccore&report=fasta&from=64650001&to=64950000&retmode=text",
+      "sha256": "5fcdeed2dd09c588c0d5f795828ef45026c8ab5fee2ea5f13f92d62143ae3cfb"
+    }
+  },
+  "intervals": {
+    "GH1": {
+      "accession": "NC_000017.11",
+      "start": 63917101,
+      "end": 63918900,
+      "crosschecked_bases": 300000
+    },
+    "AIP": {
+      "accession": "NC_000011.10",
+      "start": 67483001,
+      "end": 67491200,
+      "crosschecked_bases": 300000
+    },
+    "MEN1": {
+      "accession": "NC_000011.10",
+      "start": 64803501,
+      "end": 64810600,
+      "crosschecked_bases": 300000
+    }
+  },
+  "vcf_date": "2026-12-28",
+  "clinvar_ids": [
+    15970,
+    3623910,
+    428001,
+    15979,
+    15975,
+    15968,
+    2675417,
+    4835663,
+    2735661,
+    1035717,
+    850757,
+    1653000,
+    2770879,
+    324455
+  ]
+}

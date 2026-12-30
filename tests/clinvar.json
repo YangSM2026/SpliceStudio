@@ -1,0 +1,41 @@
+{
+  "sha256": "07b38748dea10d07dbd2a49b39fc6cd405af0b3f6f8184172ac2f0c59606c667",
+  "genes": [
+    "MEN1",
+    "GH1",
+    "AIP",
+    "LDLR",
+    "HBB",
+    "GHR",
+    "BRCA1",
+    "CFTR",
+    "POU1F1",
+    "IGF1R",
+    "RET",
+    "CDKN1B",
+    "INS",
+    "GCK",
+    "HNF1A",
+    "HNF4A",
+    "CYP21A2",
+    "PROP1",
+    "FSHR",
+    "PHEX",
+    "TSHR",
+    "CASR"
+  ],
+  "input": 51268,
+  "outside": 34721,
+  "skipped": 203,
+  "rows": 16465,
+  "scored": 4778,
+  "verified": 16112,
+  "counts": {
+    "Weaker": 933,
+    "Core change": 1031,
+    "Unscored": 9497,
+    "Small shift": 2655,
+    "Review": 2190,
+    "Stronger": 159
+  }
+}
